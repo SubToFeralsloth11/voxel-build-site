@@ -3,8 +3,8 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T21:17:49+10:00",
- "current": "Done. Open the project in Godot 4.7 and press Play.",
+ "updated": "2026-12-16T09:48:08+10:00",
+ "current": "Writing the structural support system.",
  "log": [
   {
    "t": "2026-12-15T12:54:04+10:00",
@@ -83,6 +83,11 @@
    "t": "2026-12-15T21:17:49+10:00",
    "msg": "7 new weapons (20 total): railgun, cluster bomb, tunnel drill, wrecking ball, tornado, thunder storm, orbital laser. Cars and the player now move smoothly between physics steps. Fixed the lag after a building collapses: rubble edits were re-running in a loop (frame time 78 ms -> ~20 ms).",
    "img": "img/2026-12-15T21-17-49.png"
+  },
+  {
+   "t": "2026-12-16T09:48:08+10:00",
+   "msg": "Update 2 started: buildings no longer play a collapse animation. Instead every block is checked for support, and anything left hanging breaks off and falls for real. Plus fire, 6 weapons, 3 powers and random city events.",
+   "why": "Checking which blocks still touch the ground means searching through up to hundreds of thousands of blocks after every explosion, so it runs on a background thread in 1 m bricks to stay fast."
   }
  ],
  "phases": [
@@ -446,6 +451,60 @@
      "finished": "2026-12-15T21:17:49+10:00"
     }
    ]
+  },
+  {
+   "name": "9. Update 2: More Chaos",
+   "steps": [
+    {
+     "id": "support",
+     "title": "Real structural physics: unsupported blocks break off and fall (no collapse animation)",
+     "weight": 5,
+     "status": "active",
+     "detail": "",
+     "updated": "2026-12-16T09:48:08+10:00",
+     "started": "2026-12-16T09:48:08+10:00"
+    },
+    {
+     "id": "fire",
+     "title": "Fire that spreads through wood, trees and grass; scorch marks on craters",
+     "weight": 3,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-16T09:48:07+10:00"
+    },
+    {
+     "id": "weapons2",
+     "title": "6 more weapons: flamethrower, gravity gun, acid, missile swarm, shockwave gauntlet, mega hammer",
+     "weight": 4,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-16T09:48:07+10:00"
+    },
+    {
+     "id": "powers2",
+     "title": "3 more powers: bullet time, laser eyes, wingsuit glide",
+     "weight": 3,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-16T09:48:07+10:00"
+    },
+    {
+     "id": "events",
+     "title": "Random city events: frenzy, golden building, rampage, supply drops, blimp hunt",
+     "weight": 4,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-16T09:48:07+10:00"
+    },
+    {
+     "id": "test2",
+     "title": "Playtest + performance check of update 2",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-16T09:48:07+10:00"
+    }
+   ]
   }
  ],
  "stats": {
@@ -455,5 +514,5 @@
  },
  "last_commit": "7efc191 Add city layout, rasteriser and mesher",
  "heartbeat": "2026-12-15T13:39:05+10:00",
- "why": ""
+ "why": "Checking which blocks still touch the ground means searching through up to hundreds of thousands of blocks after every explosion, so it runs on a background thread in 1 m bricks to stay fast."
 }
