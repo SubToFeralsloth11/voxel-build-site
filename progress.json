@@ -3,7 +3,7 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T15:57:02+10:00",
+ "updated": "2026-12-15T15:57:05+10:00",
  "current": "Building the playable game: player, camera, weapons, explosions.",
  "log": [
   {
@@ -49,6 +49,10 @@
    "t": "2026-12-15T15:57:02+10:00",
    "msg": "Night test: lit windows, street lamps and traffic lights glow after dark",
    "img": "img/2026-12-15T15-57-02.png"
+  },
+  {
+   "t": "2026-12-15T15:57:05+10:00",
+   "msg": "Started on the player, sound synthesiser (no audio files, every sound is generated in code) and save system"
   }
  ],
  "phases": [
@@ -188,9 +192,10 @@
      "id": "player",
      "title": "Voxel player (7 voxels tall), third/first person camera",
      "weight": 2,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T15:57:05+10:00",
+     "started": "2026-12-15T15:57:05+10:00"
     },
     {
      "id": "weapons",
@@ -294,9 +299,10 @@
      "id": "save",
      "title": "Save system + settings",
      "weight": 1,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T15:57:05+10:00",
+     "started": "2026-12-15T15:57:05+10:00"
     }
    ]
   },
@@ -331,9 +337,10 @@
      "id": "audio",
      "title": "Synthesised sound effects + music",
      "weight": 2,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T15:57:05+10:00",
+     "started": "2026-12-15T15:57:05+10:00"
     },
     {
      "id": "daynight",
