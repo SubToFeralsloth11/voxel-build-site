@@ -3,7 +3,7 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T13:36:06+10:00",
+ "updated": "2026-12-15T13:39:05+10:00",
  "current": "Writing the greedy voxel mesher and testing city generation.",
  "log": [
   {
@@ -21,6 +21,10 @@
   {
    "t": "2026-12-15T13:36:03+10:00",
    "msg": "Chunk rasteriser done (12 shapes, 8 fill patterns incl. window facades)"
+  },
+  {
+   "t": "2026-12-15T13:39:05+10:00",
+   "msg": "Commit 7efc191 Add city layout, rasteriser and mesher"
   }
  ],
  "phases": [
@@ -343,8 +347,8 @@
  "stats": {
   "files": 9,
   "lines": 1326,
-  "commits": 1
+  "commits": 2
  },
- "last_commit": "a6f7e2f Add voxel constants, palette and city builder API",
- "heartbeat": "2026-12-15T13:36:02+10:00"
+ "last_commit": "7efc191 Add city layout, rasteriser and mesher",
+ "heartbeat": "2026-12-15T13:39:05+10:00"
 }
