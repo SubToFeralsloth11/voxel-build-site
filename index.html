@@ -64,6 +64,20 @@ main{max-width:1100px;margin:0 auto;padding:24px 16px 70px}
 .commits code{color:var(--acc2);margin-right:6px}
 #chart{width:100%;height:150px;display:block}
 footer{color:var(--mut);text-align:center;font-size:.8rem;margin-top:30px}
+.why{margin-top:10px;background:#101a28;border:1px solid #23405f;padding:10px 14px;font-size:.9rem;display:none}
+.why b{color:var(--blue);font-size:.72rem;letter-spacing:2px;display:block;margin-bottom:4px}
+.log img{max-width:100%;margin-top:6px;border:1px solid var(--line);cursor:zoom-in}
+.log .wy{color:#8fc3ff;font-size:.8rem;margin-top:3px}
+#toasts{position:fixed;right:16px;bottom:16px;display:flex;flex-direction:column;gap:10px;z-index:9;max-width:360px}
+.toast{background:var(--panel2);border:1px solid var(--acc);border-left:6px solid var(--acc);padding:12px 14px;box-shadow:0 8px 24px #0009;animation:tin .35s ease-out;font-size:.9rem}
+.toast small{display:block;color:var(--mut);font-size:.7rem;letter-spacing:2px;margin-bottom:4px}
+.toast img{max-width:100%;margin-top:8px}
+.toast .wy{color:#8fc3ff;font-size:.8rem;margin-top:4px}
+@keyframes tin{from{transform:translateX(120%)}}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
+.gallery img{width:100%;border:1px solid var(--line);cursor:zoom-in}
+#zoom{position:fixed;inset:0;background:#000d;display:none;align-items:center;justify-content:center;z-index:10;cursor:zoom-out}
+#zoom img{max-width:94vw;max-height:94vh}
 </style>
 </head>
 <body>
@@ -99,6 +113,7 @@ footer{color:var(--mut);text-align:center;font-size:.8rem;margin-top:30px}
       </div>
       <div class="bar"><div class="fill" id="fill" style="width:0"></div></div>
       <div class="now"><span class="tag">NOW</span><span id="current">—</span></div>
+      <div class="why" id="why"><b>WHY THIS IS TAKING A WHILE</b><span id="whyt"></span></div>
     </div>
   </div>
   <div class="grid2">
@@ -106,11 +121,14 @@ footer{color:var(--mut);text-align:center;font-size:.8rem;margin-top:30px}
     <div>
       <div class="card"><h3>Progress over time</h3><svg id="chart" viewBox="0 0 400 150" preserveAspectRatio="none"></svg></div>
       <div class="card" style="margin-top:20px"><h3>Activity log</h3><div class="log" id="log"></div></div>
+      <div class="card" style="margin-top:20px"><h3>Pictures</h3><div class="gallery" id="gallery"><small style="color:var(--mut)">Screenshots appear here as the game takes shape.</small></div></div>
       <div class="card" style="margin-top:20px"><h3>Latest game commits</h3><div class="commits" id="commits">loading…</div></div>
     </div>
   </div>
-  <footer>Auto-refreshes every 15 s · ETA = elapsed time ÷ weighted work done × work left</footer>
+  <footer>Updates whenever something new is finished · checks every 15 s · ETA = elapsed time ÷ weighted work done × work left</footer>
 </main>
+<div id="toasts"></div>
+<div id="zoom" onclick="this.style.display='none'"><img id="zimg" alt=""></div>
 <script>
 let data=null;
 const $=id=>document.getElementById(id);
@@ -147,8 +165,21 @@ function render(){
       h+=`<div class="step ${s.status}"><span class="ic"></span><span class="t">${esc(s.title)}${s.detail?`<br><small style="color:var(--mut)">${esc(s.detail)}</small>`:""}</span><span class="dt">${dt}</span></div>`}
     h+="</div>"}
   $("phases").innerHTML=h;
-  $("log").innerHTML=data.log.slice().reverse().map(l=>`<div><time>${new Date(l.t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</time><span>${esc(l.msg)}</span></div>`).join("");
+  $("log").innerHTML=data.log.slice().reverse().map(l=>`<div><time>${new Date(l.t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</time><span>${esc(l.msg)}${l.why?`<div class="wy">Why it takes a while: ${esc(l.why)}</div>`:""}${l.img?`<img src="${l.img}" alt="" onclick="zoom(this.src)">`:""}</span></div>`).join("");
+  $("why").style.display=data.why?"block":"none";$("whyt").textContent=data.why||"";
+  const imgs=data.log.filter(l=>l.img).reverse();
+  if(imgs.length)$("gallery").innerHTML=imgs.map(l=>`<img src="${l.img}" title="${esc(l.msg)}" alt="" onclick="zoom(this.src)">`).join("");
   chart(W);
+}
+function zoom(src){$("zimg").src=src;$("zoom").style.display="flex"}
+function toasts(){
+  const seen=localStorage.getItem("cad_seen")||"";
+  const fresh=seen?data.log.filter(l=>l.t>seen):data.log.slice(-1);
+  for(const l of fresh.slice(-4)){
+    const d=document.createElement("div");d.className="toast";
+    d.innerHTML=`<small>NEW UPDATE · ${new Date(l.t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</small>${esc(l.msg)}${l.why?`<div class="wy">${esc(l.why)}</div>`:""}${l.img?`<img src="${l.img}" alt="">`:""}`;
+    $("toasts").appendChild(d);setTimeout(()=>d.remove(),12000)}
+  if(data.log.length)localStorage.setItem("cad_seen",data.log[data.log.length-1].t);
 }
 function chart(W){
   const t0=new Date(data.started).getTime(),now=Date.now();
@@ -163,7 +194,7 @@ function chart(W){
   <path d="${d} L${X(now).toFixed(1)} 140 L0 140Z" fill="rgba(255,138,42,.18)"/><path d="${d}" fill="none" stroke="#ff8a2a" stroke-width="2.5"/>
   <text x="396" y="${Y(W.tot)-4}" text-anchor="end" fill="#8b97a8" font-size="10">projected finish</text>`;
 }
-async function load(){try{const r=await fetch("progress.json?t="+Date.now(),{cache:"no-store"});data=await r.json();render()}catch(e){}}
+async function load(){try{const r=await fetch("progress.json?t="+Date.now(),{cache:"no-store"});data=await r.json();render();toasts()}catch(e){}}
 async function commits(){
   if(!data)return;
   try{const r=await fetch(`https://api.github.com/repos/${data.game_repo}/commits?per_page=8`);const c=await r.json();
