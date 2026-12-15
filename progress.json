@@ -3,8 +3,8 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T13:55:42+10:00",
- "current": "Me: chunk streaming + far LOD. Helper agent: buildings, shops, airport, harbour, stadium...",
+ "updated": "2026-12-15T15:36:06+10:00",
+ "current": "Writing the threaded chunk streamer that loads the city around you.",
  "log": [
   {
    "t": "2026-12-15T12:54:04+10:00",
@@ -34,6 +34,11 @@
   {
    "t": "2026-12-15T13:55:42+10:00",
    "msg": "City generator runs: 143 blocks + airport generated in 57 ms. A second agent is now designing 30+ unique buildings and all landmarks"
+  },
+  {
+   "t": "2026-12-15T15:36:06+10:00",
+   "msg": "Mesher done: hidden faces culled, equal faces merged into long strips; distant-city LOD builder + night-glow shader (neon, lit windows, street lamps) written",
+   "why": "The streamer is the heart of the engine: 1 km of city at 0.25 m voxels is ~10 billion voxels, so it must load only what's near you, on 5 CPU threads, and show a cheap far version of everything else."
   }
  ],
  "phases": [
@@ -77,10 +82,11 @@
      "id": "mesher",
      "title": "Fast face-merging mesher + collision shapes",
      "weight": 3,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:36:06+10:00",
-     "started": "2026-12-15T13:36:06+10:00"
+     "updated": "2026-12-15T15:36:06+10:00",
+     "started": "2026-12-15T13:36:06+10:00",
+     "finished": "2026-12-15T15:36:06+10:00"
     },
     {
      "id": "stream",
@@ -358,11 +364,11 @@
   }
  ],
  "stats": {
-  "files": 9,
-  "lines": 1326,
-  "commits": 3
+  "files": 11,
+  "lines": 1696,
+  "commits": 4
  },
  "last_commit": "7efc191 Add city layout, rasteriser and mesher",
  "heartbeat": "2026-12-15T13:39:05+10:00",
- "why": ""
+ "why": "The streamer is the heart of the engine: 1 km of city at 0.25 m voxels is ~10 billion voxels, so it must load only what's near you, on 5 CPU threads, and show a cheap far version of everything else."
 }
