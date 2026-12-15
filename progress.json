@@ -3,7 +3,7 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T15:56:59+10:00",
+ "updated": "2026-12-15T15:57:02+10:00",
  "current": "Building the playable game: player, camera, weapons, explosions.",
  "log": [
   {
@@ -44,6 +44,11 @@
    "t": "2026-12-15T15:56:59+10:00",
    "msg": "First renders! The streamer loads the street around you in ~7.6 s (was 98 s): fixed thread starvation, 8x faster window rasteriser, vertical streaming. Buildings here are placeholders until the helper agent's designs land.",
    "img": "img/2026-12-15T15-56-59.png"
+  },
+  {
+   "t": "2026-12-15T15:57:02+10:00",
+   "msg": "Night test: lit windows, street lamps and traffic lights glow after dark",
+   "img": "img/2026-12-15T15-57-02.png"
   }
  ],
  "phases": [
