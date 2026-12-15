@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CREATE & DESTROY — Live Build</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0e1116;--panel:#161b22;--panel2:#1d2430;--line:#2a3340;--fg:#e8edf3;--mut:#8b97a8;--acc:#ff8a2a;--acc2:#ffd23e;--ok:#3fd47a;--act:#ffb020;--pend:#3a4556;--blue:#4fb4ff}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:Inter,system-ui,sans-serif;min-height:100vh}
+a{color:var(--blue)}
+header{position:relative;overflow:hidden;padding:46px 18px 34px;text-align:center;border-bottom:1px solid var(--line);background:linear-gradient(180deg,#141a24,#0e1116)}
+#voxels{position:absolute;inset:0;pointer-events:none;opacity:.55}
+.logo{position:relative;font-family:"Press Start 2P",monospace;font-size:clamp(1.3rem,4.6vw,2.9rem);line-height:1.25;letter-spacing:2px}
+.logo .c{color:var(--ok);text-shadow:4px 4px 0 #11592f}
+.logo .amp{color:var(--fg);text-shadow:4px 4px 0 #333}
+.logo .d{color:var(--acc);text-shadow:4px 4px 0 #6b2c00}
+.sub{position:relative;color:var(--mut);margin-top:14px}
+.live{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:.8rem;letter-spacing:2px;color:#ff5a5a;margin-top:12px;position:relative}
+.live i{width:10px;height:10px;background:#ff3b3b;display:inline-block;animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.25}}
+main{max-width:1100px;margin:0 auto;padding:24px 16px 70px}
+.top{display:grid;grid-template-columns:260px 1fr;gap:20px}
+@media(max-width:760px){.top{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);padding:20px;position:relative}
+.card h3{margin:0 0 12px;font-size:.78rem;letter-spacing:2px;color:var(--mut);text-transform:uppercase}
+.ring{display:flex;align-items:center;justify-content:center}
+.ring svg{width:210px;height:210px}
+.pct{font-family:"Press Start 2P";font-size:1.7rem;fill:var(--fg)}
+.pctl{font-size:.7rem;fill:var(--mut);letter-spacing:2px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+@media(max-width:760px){.stats{grid-template-columns:repeat(2,1fr)}}
+.stat{background:var(--panel2);border:1px solid var(--line);padding:14px}
+.stat b{display:block;font-family:"Press Start 2P";font-size:1rem;margin-top:8px;color:var(--acc2)}
+.stat span{font-size:.72rem;color:var(--mut);letter-spacing:1px;text-transform:uppercase}
+.bar{height:22px;background:var(--panel2);border:1px solid var(--line);margin-top:16px;position:relative;overflow:hidden}
+.bar .fill{height:100%;background:repeating-linear-gradient(90deg,var(--acc) 0 18px,#ff9d45 18px 20px);transition:width 1s}
+.bar .eta{position:absolute;top:0;bottom:0;border-left:2px dashed var(--acc2)}
+.now{margin-top:16px;background:#2a1f10;border:1px solid #5a3a12;padding:12px 14px;display:flex;gap:10px;align-items:flex-start}
+.now .tag{font-family:"Press Start 2P";font-size:.55rem;background:var(--act);color:#000;padding:5px 6px;white-space:nowrap}
+.grid2{display:grid;grid-template-columns:1.5fr 1fr;gap:20px;margin-top:20px}
+@media(max-width:860px){.grid2{grid-template-columns:1fr}}
+.phase{margin-bottom:16px}
+.phase .ph{display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:8px}
+.phase .ph small{color:var(--mut);font-weight:600}
+.pbar{height:6px;background:var(--panel2);margin-bottom:10px}
+.pbar div{height:100%;background:var(--ok);transition:width 1s}
+.step{display:flex;gap:10px;align-items:center;padding:7px 8px;border-left:3px solid var(--pend);background:var(--panel2);margin-bottom:5px;font-size:.92rem}
+.step.done{border-color:var(--ok);color:#b9c5d3}
+.step.active{border-color:var(--act);background:#262012}
+.step .ic{width:14px;height:14px;flex:none;background:var(--pend)}
+.step.done .ic{background:var(--ok)}
+.step.active .ic{background:var(--act);animation:spin 1.2s steps(4) infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.step .t{flex:1}
+.step .w{font-size:.7rem;color:var(--mut)}
+.step .dt{font-size:.75rem;color:var(--mut)}
+.log{max-height:420px;overflow:auto;font-size:.88rem}
+.log div{padding:7px 0;border-bottom:1px solid var(--line);display:flex;gap:10px}
+.log time{color:var(--mut);font-variant-numeric:tabular-nums;white-space:nowrap;font-size:.78rem;padding-top:2px}
+.commits div{padding:7px 0;border-bottom:1px solid var(--line);font-size:.86rem}
+.commits code{color:var(--acc2);margin-right:6px}
+#chart{width:100%;height:150px;display:block}
+footer{color:var(--mut);text-align:center;font-size:.8rem;margin-top:30px}
+</style>
+</head>
+<body>
+<header>
+  <canvas id="voxels"></canvas>
+  <div class="logo"><span class="c">CREATE</span> <span class="amp">&amp;</span> <span class="d">DESTROY</span></div>
+  <div class="sub" id="subtitle">Live build tracker</div>
+  <div class="live"><i></i>LIVE · <span id="ago">—</span></div>
+</header>
+<main>
+  <div class="top">
+    <div class="card ring">
+      <svg viewBox="0 0 200 200">
+        <circle cx="100" cy="100" r="84" fill="none" stroke="#1d2430" stroke-width="18"/>
+        <circle id="arc" cx="100" cy="100" r="84" fill="none" stroke="#ff8a2a" stroke-width="18" stroke-dasharray="0 999" transform="rotate(-90 100 100)" style="transition:stroke-dasharray 1s"/>
+        <text x="100" y="104" text-anchor="middle" class="pct" id="pct">0%</text>
+        <text x="100" y="130" text-anchor="middle" class="pctl">COMPLETE</text>
+      </svg>
+    </div>
+    <div class="card">
+      <h3>Overview</h3>
+      <div class="stats">
+        <div class="stat"><span>Time left (est.)</span><b id="eta">—</b></div>
+        <div class="stat"><span>Elapsed</span><b id="elapsed">—</b></div>
+        <div class="stat"><span>Steps done</span><b id="steps">—</b></div>
+        <div class="stat"><span>Finish around</span><b id="finish">—</b></div>
+      </div>
+      <div class="bar"><div class="fill" id="fill" style="width:0"></div></div>
+      <div class="now"><span class="tag">NOW</span><span id="current">—</span></div>
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><h3>Roadmap</h3><div id="phases"></div></div>
+    <div>
+      <div class="card"><h3>Progress over time</h3><svg id="chart" viewBox="0 0 400 150" preserveAspectRatio="none"></svg></div>
+      <div class="card" style="margin-top:20px"><h3>Activity log</h3><div class="log" id="log"></div></div>
+      <div class="card" style="margin-top:20px"><h3>Latest game commits</h3><div class="commits" id="commits">loading…</div></div>
+    </div>
+  </div>
+  <footer>Auto-refreshes every 15 s · ETA = elapsed time ÷ weighted work done × work left</footer>
+</main>
+<script>
+let data=null;
+const $=id=>document.getElementById(id);
+const fmtDur=ms=>{if(!isFinite(ms)||ms<0)return"—";const m=Math.round(ms/60000);if(m<60)return m+"m";const h=Math.floor(m/60);return h+"h "+(m%60)+"m"};
+const ago=t=>{const s=Math.max(0,(Date.now()-new Date(t))/1000|0);if(s<60)return s+"s ago";if(s<3600)return(s/60|0)+"m ago";return(s/3600|0)+"h "+((s%3600)/60|0)+"m ago"};
+const esc=s=>(s||"").replace(/[&<>]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"}[c]));
+function weights(){let tot=0,done=0,act=0,n=0,nd=0;for(const p of data.phases)for(const s of p.steps){const w=s.weight||1;tot+=w;n++;if(s.status==="done"){done+=w;nd++}else if(s.status==="active")act+=w*.4}return{tot,done,act,n,nd}}
+function render(){
+  if(!data)return;
+  const W=weights(),frac=(W.done+W.act)/W.tot,pct=Math.round(frac*100);
+  $("subtitle").textContent=data.subtitle;
+  $("pct").textContent=pct+"%";
+  $("arc").setAttribute("stroke-dasharray",(frac*527.8)+" 999");
+  $("fill").style.width=pct+"%";
+  $("steps").textContent=W.nd+"/"+W.n;
+  $("current").textContent=data.current;
+  const el=Date.now()-new Date(data.started);
+  $("elapsed").textContent=fmtDur(el);
+  const left=frac>0.02?el/frac*(1-frac):NaN;
+  $("eta").textContent=frac>=1?"DONE":fmtDur(left);
+  $("finish").textContent=frac>=1?"✓":isFinite(left)?new Date(Date.now()+left).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):"—";
+  $("ago").textContent="updated "+ago(data.updated);
+  let h="";
+  for(const p of data.phases){
+    let t=0,d=0;for(const s of p.steps){t+=s.weight||1;if(s.status==="done")d+=s.weight||1}
+    h+=`<div class="phase"><div class="ph">${esc(p.name)}<small>${Math.round(d/t*100)}%</small></div><div class="pbar"><div style="width:${d/t*100}%"></div></div>`;
+    for(const s of p.steps){
+      let dt="";if(s.status==="active"&&s.started)dt="for "+fmtDur(Date.now()-new Date(s.started));else if(s.status==="done"&&s.finished)dt=ago(s.finished);
+      h+=`<div class="step ${s.status}"><span class="ic"></span><span class="t">${esc(s.title)}${s.detail?`<br><small style="color:var(--mut)">${esc(s.detail)}</small>`:""}</span><span class="dt">${dt}</span></div>`}
+    h+="</div>"}
+  $("phases").innerHTML=h;
+  $("log").innerHTML=data.log.slice().reverse().map(l=>`<div><time>${new Date(l.t).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})}</time><span>${esc(l.msg)}</span></div>`).join("");
+  chart(W);
+}
+function chart(W){
+  const t0=new Date(data.started).getTime(),now=Date.now();
+  const pts=[];for(const p of data.phases)for(const s of p.steps)if(s.status==="done")pts.push([new Date(s.finished||s.updated).getTime(),s.weight||1]);
+  pts.sort((a,b)=>a[0]-b[0]);
+  const frac=W.done/W.tot,el=now-t0,end=frac>0.02?t0+el/frac:now+3600e3,span=Math.max(end-t0,1);
+  const X=t=>(t-t0)/span*400,Y=v=>140-v/W.tot*130;
+  let acc=0,d=`M0 ${Y(0)}`;for(const[t,w]of pts){d+=` L${X(t).toFixed(1)} ${Y(acc).toFixed(1)}`;acc+=w;d+=` L${X(t).toFixed(1)} ${Y(acc).toFixed(1)}`}
+  d+=` L${X(now).toFixed(1)} ${Y(acc).toFixed(1)}`;
+  $("chart").innerHTML=`<line x1="0" y1="${Y(W.tot)}" x2="400" y2="${Y(W.tot)}" stroke="#2a3340" stroke-dasharray="4 4"/>
+  <line x1="${X(now)}" y1="${Y(acc)}" x2="400" y2="${Y(W.tot)}" stroke="#ffd23e" stroke-dasharray="6 5" stroke-width="2"/>
+  <path d="${d} L${X(now).toFixed(1)} 140 L0 140Z" fill="rgba(255,138,42,.18)"/><path d="${d}" fill="none" stroke="#ff8a2a" stroke-width="2.5"/>
+  <text x="396" y="${Y(W.tot)-4}" text-anchor="end" fill="#8b97a8" font-size="10">projected finish</text>`;
+}
+async function load(){try{const r=await fetch("progress.json?t="+Date.now(),{cache:"no-store"});data=await r.json();render()}catch(e){}}
+async function commits(){
+  if(!data)return;
+  try{const r=await fetch(`https://api.github.com/repos/${data.game_repo}/commits?per_page=8`);const c=await r.json();
+    if(!Array.isArray(c)){$("commits").textContent="(rate limited — try again soon)";return}
+    $("commits").innerHTML=c.map(x=>`<div><code>${x.sha.slice(0,7)}</code>${esc(x.commit.message.split("\n")[0])} <small style="color:var(--mut)">· ${ago(x.commit.author.date)}</small></div>`).join("")||"no commits yet";
+  }catch(e){$("commits").textContent="unavailable"}
+}
+// voxel header: blocks build up then blast apart
+const cv=$("voxels"),cx=cv.getContext("2d");let vox=[];
+const cols=["#3fd47a","#ff8a2a","#4fb4ff","#ffd23e","#d65cff","#b0aca4","#a8513b"];
+function resize(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight}
+function spawnCity(){vox=[];const S=12,n=Math.ceil(cv.width/S);for(let i=0;i<n;i++){const h=3+((Math.sin(i*1.7)+Math.sin(i*.37))*3+6|0);const c=cols[i%cols.length];for(let j=0;j<h;j++)vox.push({x:i*S,y:cv.height-(j+1)*S,tx:i*S,ty:cv.height-(j+1)*S,vx:0,vy:0,c,d:Math.random()*2+i*.02+j*.05,s:S-2})}}
+let phase=0,pt=0;
+function tick(){cx.clearRect(0,0,cv.width,cv.height);pt+=1/60;
+  if(phase===0&&pt>4){phase=1;pt=0;const bx=cv.width*(.2+Math.random()*.6);for(const v of vox){const dx=v.x-bx,dy=v.y-cv.height,dd=Math.hypot(dx,dy)+30;v.vx=dx/dd*(6+Math.random()*6);v.vy=dy/dd*(10+Math.random()*6)-3}}
+  if(phase===1){for(const v of vox){v.vy+=.35;v.x+=v.vx;v.y+=v.vy}if(pt>2.2){phase=0;pt=0;spawnCity();for(const v of vox){v.y=-50-Math.random()*300}}}
+  if(phase===0){for(const v of vox){if(pt>v.d)v.y+=(v.ty-v.y)*.12}}
+  for(const v of vox){cx.fillStyle=v.c;cx.fillRect(v.x,v.y,v.s,v.s)}
+  requestAnimationFrame(tick)}
+addEventListener("resize",()=>{resize();spawnCity()});resize();spawnCity();tick();
+load().then(commits);setInterval(load,15000);setInterval(commits,120000);setInterval(render,1000);
+</script>
+</body>
+</html>

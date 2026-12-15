@@ -1,0 +1,332 @@
+{
+ "title": "CREATE & DESTROY",
+ "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
+ "game_repo": "SubToFeralsloth11/create-and-destroy",
+ "started": "2026-12-15T12:54:04+10:00",
+ "updated": "2026-12-15T13:19:04+10:00",
+ "current": "Writing the chunk rasteriser that turns city primitives into voxels.",
+ "log": [
+  {
+   "t": "2026-12-15T12:54:04+10:00",
+   "msg": "Build started: Godot 4.7, 0.25 m voxels, 1 km city"
+  },
+  {
+   "t": "2026-12-15T13:19:04+10:00",
+   "msg": "Palette, constants and city builder API written"
+  }
+ ],
+ "phases": [
+  {
+   "name": "1. Voxel Engine",
+   "steps": [
+    {
+     "id": "repo",
+     "title": "Repos, Godot 4.7 project, live tracker site",
+     "weight": 1,
+     "status": "done",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "palette",
+     "title": "Voxel constants + 75-colour solid palette",
+     "weight": 1,
+     "status": "done",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "builder",
+     "title": "City builder API (prims, shapes, window facades, voxel text)",
+     "weight": 2,
+     "status": "done",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "raster",
+     "title": "Chunk rasteriser (prims -> 32^3 voxel chunks)",
+     "weight": 2,
+     "status": "active",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "mesher",
+     "title": "Fast face-merging mesher + collision shapes",
+     "weight": 3,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "stream",
+     "title": "Threaded chunk streaming + far-distance LOD for the whole city",
+     "weight": 4,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    }
+   ]
+  },
+  {
+   "name": "2. The City (1 km x 1 km)",
+   "steps": [
+    {
+     "id": "roads",
+     "title": "Road grid, lanes, sidewalks, crossings, lights, trees",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "districts",
+     "title": "Districts: downtown, commercial, residential, industrial, harbour",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "archetypes",
+     "title": "30+ unique building types (shops with signs, towers, houses...)",
+     "weight": 5,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "landmarks",
+     "title": "Landmarks: airport, stadium, park, hospital, TV tower, ferris wheel...",
+     "weight": 4,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    }
+   ]
+  },
+  {
+   "name": "3. Destruction",
+   "steps": [
+    {
+     "id": "carve",
+     "title": "Explosions carve voxels (glass shatters, bedrock holds)",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "debris",
+     "title": "Flying voxel debris + smoke + fire FX",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "collapse",
+     "title": "Whole buildings collapse when their base is wrecked",
+     "weight": 3,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    }
+   ]
+  },
+  {
+   "name": "4. Player & Arsenal",
+   "steps": [
+    {
+     "id": "player",
+     "title": "Voxel player (7 voxels tall), third/first person camera",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "weapons",
+     "title": "12 weapons: hammer -> rockets -> laser -> black hole -> nuke",
+     "weight": 4,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "powers",
+     "title": "Powers: super jump, dash, ground slam, jetpack, meteor strike",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "creator",
+     "title": "CREATE tools: place voxels, spawn cars/planes/barrels",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    }
+   ]
+  },
+  {
+   "name": "5. City Life & Vehicles",
+   "steps": [
+    {
+     "id": "npcs",
+     "title": "Little voxel people walking, fleeing, panicking",
+     "weight": 3,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "traffic",
+     "title": "Traffic cars driving the road grid",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "cars",
+     "title": "Drivable cars, buses, trucks",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "planes",
+     "title": "Flyable planes + jets at the airport, helicopter",
+     "weight": 3,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    }
+   ]
+  },
+  {
+   "name": "6. Progression",
+   "steps": [
+    {
+     "id": "economy",
+     "title": "Chaos points, combos, multipliers",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "shop",
+     "title": "Unlock shop: weapons, powers, vehicles, upgrades",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "rebirth",
+     "title": "Rebirth: new city + permanent star perks",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "challenges",
+     "title": "Rotating challenges + rank titles",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "save",
+     "title": "Save system + settings",
+     "weight": 1,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    }
+   ]
+  },
+  {
+   "name": "7. Presentation",
+   "steps": [
+    {
+     "id": "menu",
+     "title": "Logo + animated create/destroy main menu",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "loading",
+     "title": "Real loading screen with progress + tips",
+     "weight": 1,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "hud",
+     "title": "HUD, popups, hotbar, minimap",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "audio",
+     "title": "Synthesised sound effects + music",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "daynight",
+     "title": "Day/night cycle with neon signs + lit windows",
+     "weight": 1,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    }
+   ]
+  },
+  {
+   "name": "8. Polish & Ship",
+   "steps": [
+    {
+     "id": "perf",
+     "title": "Performance pass (8 GB Mac friendly)",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "review",
+     "title": "Independent code review + fixes",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    },
+    {
+     "id": "playtest",
+     "title": "Full playtest + screenshots",
+     "weight": 2,
+     "status": "pending",
+     "detail": "",
+     "updated": "2026-12-15T13:19:04+10:00"
+    }
+   ]
+  }
+ ]
+}
