@@ -18,6 +18,7 @@ ap.add_argument("-n", "--now")
 ap.add_argument("-d", "--detail")
 a = ap.parse_args()
 
+subprocess.run(["git", "pull", "-q", "--rebase"], cwd=HERE)
 data = json.load(open(PATH))
 now = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
 steps = {s["id"]: s for p in data["phases"] for s in p["steps"]}

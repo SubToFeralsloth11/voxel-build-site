@@ -91,6 +91,12 @@ footer{color:var(--mut);text-align:center;font-size:.8rem;margin-top:30px}
         <div class="stat"><span>Steps done</span><b id="steps">—</b></div>
         <div class="stat"><span>Finish around</span><b id="finish">—</b></div>
       </div>
+      <div class="stats" style="margin-top:12px">
+        <div class="stat"><span>Lines of code</span><b id="loc">—</b></div>
+        <div class="stat"><span>Script files</span><b id="files">—</b></div>
+        <div class="stat"><span>Game commits</span><b id="ncommits">—</b></div>
+        <div class="stat"><span>Speed</span><b id="speed">—</b></div>
+      </div>
       <div class="bar"><div class="fill" id="fill" style="width:0"></div></div>
       <div class="now"><span class="tag">NOW</span><span id="current">—</span></div>
     </div>
@@ -127,6 +133,11 @@ function render(){
   $("eta").textContent=frac>=1?"DONE":fmtDur(left);
   $("finish").textContent=frac>=1?"✓":isFinite(left)?new Date(Date.now()+left).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):"—";
   $("ago").textContent="updated "+ago(data.updated);
+  const st=data.stats||{};
+  $("loc").textContent=(st.lines||0).toLocaleString();
+  $("files").textContent=st.files||0;
+  $("ncommits").textContent=st.commits||0;
+  $("speed").textContent=el>60000?Math.round((st.lines||0)/(el/3600000)).toLocaleString()+"/h":"—";
   let h="";
   for(const p of data.phases){
     let t=0,d=0;for(const s of p.steps){t+=s.weight||1;if(s.status==="done")d+=s.weight||1}
