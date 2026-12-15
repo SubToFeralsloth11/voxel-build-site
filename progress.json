@@ -3,8 +3,8 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T13:53:41+10:00",
- "current": "Testing city generation: first headless run of the 1 km city generator.",
+ "updated": "2026-12-15T13:55:42+10:00",
+ "current": "Me: chunk streaming + far LOD. Helper agent: buildings, shops, airport, harbour, stadium...",
  "log": [
   {
    "t": "2026-12-15T12:54:04+10:00",
@@ -30,6 +30,10 @@
    "t": "2026-12-15T13:53:41+10:00",
    "msg": "Tracker now posts only when something new happens, with popups and screenshots",
    "why": "The first generation test hit a 5-minute timeout, so I'm finding out which part of the city generator is slow before going on."
+  },
+  {
+   "t": "2026-12-15T13:55:42+10:00",
+   "msg": "City generator runs: 143 blocks + airport generated in 57 ms. A second agent is now designing 30+ unique buildings and all landmarks"
   }
  ],
  "phases": [
@@ -96,33 +100,37 @@
      "id": "roads",
      "title": "Road grid, lanes, sidewalks, crossings, lights, trees",
      "weight": 2,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T13:55:42+10:00",
+     "started": "2026-12-15T13:55:42+10:00"
     },
     {
      "id": "districts",
      "title": "Districts: downtown, commercial, residential, industrial, harbour",
      "weight": 2,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T13:55:42+10:00",
+     "started": "2026-12-15T13:55:42+10:00"
     },
     {
      "id": "archetypes",
      "title": "30+ unique building types (shops with signs, towers, houses...)",
      "weight": 5,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T13:55:42+10:00",
+     "started": "2026-12-15T13:55:42+10:00"
     },
     {
      "id": "landmarks",
      "title": "Landmarks: airport, stadium, park, hospital, TV tower, ferris wheel...",
      "weight": 4,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T13:55:42+10:00",
+     "started": "2026-12-15T13:55:42+10:00"
     }
    ]
   },
@@ -352,9 +360,9 @@
  "stats": {
   "files": 9,
   "lines": 1326,
-  "commits": 2
+  "commits": 3
  },
  "last_commit": "7efc191 Add city layout, rasteriser and mesher",
  "heartbeat": "2026-12-15T13:39:05+10:00",
- "why": "The first generation test hit a 5-minute timeout, so I'm finding out which part of the city generator is slow before going on."
+ "why": ""
 }
