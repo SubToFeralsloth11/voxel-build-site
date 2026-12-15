@@ -3,8 +3,8 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T17:16:24+10:00",
- "current": "Final polish and an independent code review.",
+ "updated": "2026-12-15T17:16:27+10:00",
+ "current": "Code review in progress; fixing whatever it finds.",
  "log": [
   {
    "t": "2026-12-15T12:54:04+10:00",
@@ -74,6 +74,10 @@
    "t": "2026-12-15T17:16:24+10:00",
    "msg": "Main menu: the voxel logo blows apart and rebuilds, and the little city block behind it does the same",
    "img": "img/2026-12-15T17-16-24.png"
+  },
+  {
+   "t": "2026-12-15T17:16:27+10:00",
+   "msg": "An independent reviewer agent is now checking the code for bugs"
   }
  ],
  "phases": [
@@ -421,9 +425,10 @@
      "id": "review",
      "title": "Independent code review + fixes",
      "weight": 2,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T17:16:27+10:00",
+     "started": "2026-12-15T17:16:27+10:00"
     },
     {
      "id": "playtest",
