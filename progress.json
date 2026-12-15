@@ -3,8 +3,8 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T17:16:27+10:00",
- "current": "Code review in progress; fixing whatever it finds.",
+ "updated": "2026-12-15T21:17:49+10:00",
+ "current": "Done. Open the project in Godot 4.7 and press Play.",
  "log": [
   {
    "t": "2026-12-15T12:54:04+10:00",
@@ -78,6 +78,11 @@
   {
    "t": "2026-12-15T17:16:27+10:00",
    "msg": "An independent reviewer agent is now checking the code for bugs"
+  },
+  {
+   "t": "2026-12-15T21:17:49+10:00",
+   "msg": "7 new weapons (20 total): railgun, cluster bomb, tunnel drill, wrecking ball, tornado, thunder storm, orbital laser. Cars and the player now move smoothly between physics steps. Fixed the lag after a building collapses: rubble edits were re-running in a loop (frame time 78 ms -> ~20 ms).",
+   "img": "img/2026-12-15T21-17-49.png"
   }
  ],
  "phases": [
@@ -425,26 +430,28 @@
      "id": "review",
      "title": "Independent code review + fixes",
      "weight": 2,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T17:16:27+10:00",
-     "started": "2026-12-15T17:16:27+10:00"
+     "updated": "2026-12-15T21:17:49+10:00",
+     "started": "2026-12-15T17:16:27+10:00",
+     "finished": "2026-12-15T21:17:49+10:00"
     },
     {
      "id": "playtest",
      "title": "Full playtest + screenshots",
      "weight": 2,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T21:17:49+10:00",
+     "finished": "2026-12-15T21:17:49+10:00"
     }
    ]
   }
  ],
  "stats": {
   "files": 53,
-  "lines": 13827,
-  "commits": 9
+  "lines": 14210,
+  "commits": 10
  },
  "last_commit": "7efc191 Add city layout, rasteriser and mesher",
  "heartbeat": "2026-12-15T13:39:05+10:00",
