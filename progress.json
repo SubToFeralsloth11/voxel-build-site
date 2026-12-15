@@ -3,8 +3,8 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T16:03:33+10:00",
- "current": "Next: people, traffic, drivable cars/planes/helicopter, then menus + HUD. Then the first playable test.",
+ "updated": "2026-12-15T17:05:51+10:00",
+ "current": "Optimising: moving building-collapse work onto worker threads, finding the last frame spikes.",
  "log": [
   {
    "t": "2026-12-15T12:54:04+10:00",
@@ -58,6 +58,12 @@
    "t": "2026-12-15T16:03:33+10:00",
    "msg": "Wrote the core gameplay: 12 weapons (hammer to pocket nuke), 5 powers (super jump, dash, slam, jetpack, titan mode), voxel debris + fire/smoke cubes, building collapse, combos, challenges and rebirth",
    "why": "Lots of code is being written before the first playable test, because every system (weapons, people, cars, HUD) needs the others to run at all."
+  },
+  {
+   "t": "2026-12-15T17:05:51+10:00",
+   "msg": "Playable! 40 building types + every landmark (airport, harbour, stadium, fun fair, 150 m Sky Tower), slimmer voxel people, chunkier cars, weapon wheel (hold Z), and fixed: falling through the floor + vehicles launching when you get out",
+   "why": "Destruction edits up to thousands of voxels per frame in GDScript, so heavy jobs are being moved to background threads to keep the game smooth.",
+   "img": "img/2026-12-15T17-05-51.png"
   }
  ],
  "phases": [
@@ -136,28 +142,31 @@
      "id": "districts",
      "title": "Districts: downtown, commercial, residential, industrial, harbour",
      "weight": 2,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:55:42+10:00",
-     "started": "2026-12-15T13:55:42+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "started": "2026-12-15T13:55:42+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     },
     {
      "id": "archetypes",
      "title": "30+ unique building types (shops with signs, towers, houses...)",
      "weight": 5,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:55:42+10:00",
-     "started": "2026-12-15T13:55:42+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "started": "2026-12-15T13:55:42+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     },
     {
      "id": "landmarks",
      "title": "Landmarks: airport, stadium, park, hospital, TV tower, ferris wheel...",
      "weight": 4,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:55:42+10:00",
-     "started": "2026-12-15T13:55:42+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "started": "2026-12-15T13:55:42+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     }
    ]
   },
@@ -200,10 +209,11 @@
      "id": "player",
      "title": "Voxel player (7 voxels tall), third/first person camera",
      "weight": 2,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T15:57:05+10:00",
-     "started": "2026-12-15T15:57:05+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "started": "2026-12-15T15:57:05+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     },
     {
      "id": "weapons",
@@ -227,9 +237,10 @@
      "id": "creator",
      "title": "CREATE tools: place voxels, spawn cars/planes/barrels",
      "weight": 2,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     }
    ]
   },
@@ -240,33 +251,37 @@
      "id": "npcs",
      "title": "Little voxel people walking, fleeing, panicking",
      "weight": 3,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     },
     {
      "id": "traffic",
      "title": "Traffic cars driving the road grid",
      "weight": 2,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     },
     {
      "id": "cars",
      "title": "Drivable cars, buses, trucks",
      "weight": 2,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     },
     {
      "id": "planes",
      "title": "Flyable planes + jets at the airport, helicopter",
      "weight": 3,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     }
    ]
   },
@@ -277,18 +292,20 @@
      "id": "economy",
      "title": "Chaos points, combos, multipliers",
      "weight": 2,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T16:03:33+10:00",
-     "started": "2026-12-15T16:03:33+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "started": "2026-12-15T16:03:33+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     },
     {
      "id": "shop",
      "title": "Unlock shop: weapons, powers, vehicles, upgrades",
      "weight": 2,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     },
     {
      "id": "rebirth",
@@ -326,25 +343,28 @@
      "id": "menu",
      "title": "Logo + animated create/destroy main menu",
      "weight": 2,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     },
     {
      "id": "loading",
      "title": "Real loading screen with progress + tips",
      "weight": 1,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     },
     {
      "id": "hud",
      "title": "HUD, popups, hotbar, minimap",
      "weight": 2,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T17:05:51+10:00",
+     "finished": "2026-12-15T17:05:51+10:00"
     },
     {
      "id": "audio",
@@ -396,11 +416,11 @@
   }
  ],
  "stats": {
-  "files": 31,
-  "lines": 7748,
-  "commits": 6
+  "files": 51,
+  "lines": 13505,
+  "commits": 7
  },
  "last_commit": "7efc191 Add city layout, rasteriser and mesher",
  "heartbeat": "2026-12-15T13:39:05+10:00",
- "why": "Lots of code is being written before the first playable test, because every system (weapons, people, cars, HUD) needs the others to run at all."
+ "why": "Destruction edits up to thousands of voxels per frame in GDScript, so heavy jobs are being moved to background threads to keep the game smooth."
 }
