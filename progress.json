@@ -3,8 +3,8 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T13:39:05+10:00",
- "current": "Writing the greedy voxel mesher and testing city generation.",
+ "updated": "2026-12-15T13:53:41+10:00",
+ "current": "Testing city generation: first headless run of the 1 km city generator.",
  "log": [
   {
    "t": "2026-12-15T12:54:04+10:00",
@@ -25,6 +25,11 @@
   {
    "t": "2026-12-15T13:39:05+10:00",
    "msg": "Commit 7efc191 Add city layout, rasteriser and mesher"
+  },
+  {
+   "t": "2026-12-15T13:53:41+10:00",
+   "msg": "Tracker now posts only when something new happens, with popups and screenshots",
+   "why": "The first generation test hit a 5-minute timeout, so I'm finding out which part of the city generator is slow before going on."
   }
  ],
  "phases": [
@@ -350,5 +355,6 @@
   "commits": 2
  },
  "last_commit": "7efc191 Add city layout, rasteriser and mesher",
- "heartbeat": "2026-12-15T13:39:05+10:00"
+ "heartbeat": "2026-12-15T13:39:05+10:00",
+ "why": "The first generation test hit a 5-minute timeout, so I'm finding out which part of the city generator is slow before going on."
 }
