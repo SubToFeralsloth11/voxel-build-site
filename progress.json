@@ -3,7 +3,7 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T13:36:03+10:00",
+ "updated": "2026-12-15T13:36:06+10:00",
  "current": "Writing the greedy voxel mesher and testing city generation.",
  "log": [
   {
@@ -64,17 +64,19 @@
      "id": "mesher",
      "title": "Fast face-merging mesher + collision shapes",
      "weight": 3,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T13:36:06+10:00",
+     "started": "2026-12-15T13:36:06+10:00"
     },
     {
      "id": "stream",
      "title": "Threaded chunk streaming + far-distance LOD for the whole city",
      "weight": 4,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T13:36:06+10:00",
+     "started": "2026-12-15T13:36:06+10:00"
     }
    ]
   },
