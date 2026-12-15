@@ -3,8 +3,8 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T13:19:04+10:00",
- "current": "Writing the chunk rasteriser that turns city primitives into voxels.",
+ "updated": "2026-12-15T13:36:02+10:00",
+ "current": "Writing the greedy voxel mesher and testing city generation.",
  "log": [
   {
    "t": "2026-12-15T12:54:04+10:00",
@@ -13,6 +13,10 @@
   {
    "t": "2026-12-15T13:19:04+10:00",
    "msg": "Palette, constants and city builder API written"
+  },
+  {
+   "t": "2026-12-15T13:36:02+10:00",
+   "msg": "Commit a6f7e2f Add voxel constants, palette and city builder API"
   }
  ],
  "phases": [
@@ -328,5 +332,12 @@
     }
    ]
   }
- ]
+ ],
+ "stats": {
+  "files": 9,
+  "lines": 1326,
+  "commits": 1
+ },
+ "last_commit": "a6f7e2f Add voxel constants, palette and city builder API",
+ "heartbeat": "2026-12-15T13:36:02+10:00"
 }
