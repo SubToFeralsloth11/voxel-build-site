@@ -3,8 +3,8 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T15:57:05+10:00",
- "current": "Building the playable game: player, camera, weapons, explosions.",
+ "updated": "2026-12-15T16:03:33+10:00",
+ "current": "Next: people, traffic, drivable cars/planes/helicopter, then menus + HUD. Then the first playable test.",
  "log": [
   {
    "t": "2026-12-15T12:54:04+10:00",
@@ -53,6 +53,11 @@
   {
    "t": "2026-12-15T15:57:05+10:00",
    "msg": "Started on the player, sound synthesiser (no audio files, every sound is generated in code) and save system"
+  },
+  {
+   "t": "2026-12-15T16:03:33+10:00",
+   "msg": "Wrote the core gameplay: 12 weapons (hammer to pocket nuke), 5 powers (super jump, dash, slam, jetpack, titan mode), voxel debris + fire/smoke cubes, building collapse, combos, challenges and rebirth",
+   "why": "Lots of code is being written before the first playable test, because every system (weapons, people, cars, HUD) needs the others to run at all."
   }
  ],
  "phases": [
@@ -163,25 +168,28 @@
      "id": "carve",
      "title": "Explosions carve voxels (glass shatters, bedrock holds)",
      "weight": 2,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T16:03:33+10:00",
+     "started": "2026-12-15T16:03:33+10:00"
     },
     {
      "id": "debris",
      "title": "Flying voxel debris + smoke + fire FX",
      "weight": 2,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T16:03:33+10:00",
+     "started": "2026-12-15T16:03:33+10:00"
     },
     {
      "id": "collapse",
      "title": "Whole buildings collapse when their base is wrecked",
      "weight": 3,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T16:03:33+10:00",
+     "started": "2026-12-15T16:03:33+10:00"
     }
    ]
   },
@@ -201,17 +209,19 @@
      "id": "weapons",
      "title": "12 weapons: hammer -> rockets -> laser -> black hole -> nuke",
      "weight": 4,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T16:03:33+10:00",
+     "started": "2026-12-15T16:03:33+10:00"
     },
     {
      "id": "powers",
      "title": "Powers: super jump, dash, ground slam, jetpack, meteor strike",
      "weight": 2,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T16:03:33+10:00",
+     "started": "2026-12-15T16:03:33+10:00"
     },
     {
      "id": "creator",
@@ -267,9 +277,10 @@
      "id": "economy",
      "title": "Chaos points, combos, multipliers",
      "weight": 2,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T16:03:33+10:00",
+     "started": "2026-12-15T16:03:33+10:00"
     },
     {
      "id": "shop",
@@ -283,17 +294,19 @@
      "id": "rebirth",
      "title": "Rebirth: new city + permanent star perks",
      "weight": 2,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T16:03:33+10:00",
+     "started": "2026-12-15T16:03:33+10:00"
     },
     {
      "id": "challenges",
      "title": "Rotating challenges + rank titles",
      "weight": 2,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T16:03:33+10:00",
+     "started": "2026-12-15T16:03:33+10:00"
     },
     {
      "id": "save",
@@ -383,11 +396,11 @@
   }
  ],
  "stats": {
-  "files": 22,
-  "lines": 4267,
-  "commits": 5
+  "files": 31,
+  "lines": 7748,
+  "commits": 6
  },
  "last_commit": "7efc191 Add city layout, rasteriser and mesher",
  "heartbeat": "2026-12-15T13:39:05+10:00",
- "why": ""
+ "why": "Lots of code is being written before the first playable test, because every system (weapons, people, cars, HUD) needs the others to run at all."
 }
