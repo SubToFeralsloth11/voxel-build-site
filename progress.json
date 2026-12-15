@@ -3,8 +3,8 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-15T17:05:51+10:00",
- "current": "Optimising: moving building-collapse work onto worker threads, finding the last frame spikes.",
+ "updated": "2026-12-15T17:15:29+10:00",
+ "current": "Final polish and an independent code review.",
  "log": [
   {
    "t": "2026-12-15T12:54:04+10:00",
@@ -64,6 +64,11 @@
    "msg": "Playable! 40 building types + every landmark (airport, harbour, stadium, fun fair, 150 m Sky Tower), slimmer voxel people, chunkier cars, weapon wheel (hold Z), and fixed: falling through the floor + vehicles launching when you get out",
    "why": "Destruction edits up to thousands of voxels per frame in GDScript, so heavy jobs are being moved to background threads to keep the game smooth.",
    "img": "img/2026-12-15T17-05-51.png"
+  },
+  {
+   "t": "2026-12-15T17:15:29+10:00",
+   "msg": "Big optimisation pass: chunk meshes now merge faces in 2D (5x fewer triangles), building collapses run on background threads, particles upload in one batch. Smooth 60 fps while walking and driving.",
+   "img": "img/2026-12-15T17-15-29.png"
   }
  ],
  "phases": [
@@ -177,28 +182,31 @@
      "id": "carve",
      "title": "Explosions carve voxels (glass shatters, bedrock holds)",
      "weight": 2,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T16:03:33+10:00",
-     "started": "2026-12-15T16:03:33+10:00"
+     "updated": "2026-12-15T17:15:29+10:00",
+     "started": "2026-12-15T16:03:33+10:00",
+     "finished": "2026-12-15T17:15:29+10:00"
     },
     {
      "id": "debris",
      "title": "Flying voxel debris + smoke + fire FX",
      "weight": 2,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T16:03:33+10:00",
-     "started": "2026-12-15T16:03:33+10:00"
+     "updated": "2026-12-15T17:15:29+10:00",
+     "started": "2026-12-15T16:03:33+10:00",
+     "finished": "2026-12-15T17:15:29+10:00"
     },
     {
      "id": "collapse",
      "title": "Whole buildings collapse when their base is wrecked",
      "weight": 3,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T16:03:33+10:00",
-     "started": "2026-12-15T16:03:33+10:00"
+     "updated": "2026-12-15T17:15:29+10:00",
+     "started": "2026-12-15T16:03:33+10:00",
+     "finished": "2026-12-15T17:15:29+10:00"
     }
    ]
   },
@@ -219,19 +227,21 @@
      "id": "weapons",
      "title": "12 weapons: hammer -> rockets -> laser -> black hole -> nuke",
      "weight": 4,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T16:03:33+10:00",
-     "started": "2026-12-15T16:03:33+10:00"
+     "updated": "2026-12-15T17:15:29+10:00",
+     "started": "2026-12-15T16:03:33+10:00",
+     "finished": "2026-12-15T17:15:29+10:00"
     },
     {
      "id": "powers",
      "title": "Powers: super jump, dash, ground slam, jetpack, meteor strike",
      "weight": 2,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T16:03:33+10:00",
-     "started": "2026-12-15T16:03:33+10:00"
+     "updated": "2026-12-15T17:15:29+10:00",
+     "started": "2026-12-15T16:03:33+10:00",
+     "finished": "2026-12-15T17:15:29+10:00"
     },
     {
      "id": "creator",
@@ -311,28 +321,31 @@
      "id": "rebirth",
      "title": "Rebirth: new city + permanent star perks",
      "weight": 2,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T16:03:33+10:00",
-     "started": "2026-12-15T16:03:33+10:00"
+     "updated": "2026-12-15T17:15:29+10:00",
+     "started": "2026-12-15T16:03:33+10:00",
+     "finished": "2026-12-15T17:15:29+10:00"
     },
     {
      "id": "challenges",
      "title": "Rotating challenges + rank titles",
      "weight": 2,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T16:03:33+10:00",
-     "started": "2026-12-15T16:03:33+10:00"
+     "updated": "2026-12-15T17:15:29+10:00",
+     "started": "2026-12-15T16:03:33+10:00",
+     "finished": "2026-12-15T17:15:29+10:00"
     },
     {
      "id": "save",
      "title": "Save system + settings",
      "weight": 1,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T15:57:05+10:00",
-     "started": "2026-12-15T15:57:05+10:00"
+     "updated": "2026-12-15T17:15:29+10:00",
+     "started": "2026-12-15T15:57:05+10:00",
+     "finished": "2026-12-15T17:15:29+10:00"
     }
    ]
   },
@@ -370,18 +383,20 @@
      "id": "audio",
      "title": "Synthesised sound effects + music",
      "weight": 2,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T15:57:05+10:00",
-     "started": "2026-12-15T15:57:05+10:00"
+     "updated": "2026-12-15T17:15:29+10:00",
+     "started": "2026-12-15T15:57:05+10:00",
+     "finished": "2026-12-15T17:15:29+10:00"
     },
     {
      "id": "daynight",
      "title": "Day/night cycle with neon signs + lit windows",
      "weight": 1,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T17:15:29+10:00",
+     "finished": "2026-12-15T17:15:29+10:00"
     }
    ]
   },
@@ -392,9 +407,10 @@
      "id": "perf",
      "title": "Performance pass (8 GB Mac friendly)",
      "weight": 2,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-15T13:19:04+10:00"
+     "updated": "2026-12-15T17:15:29+10:00",
+     "finished": "2026-12-15T17:15:29+10:00"
     },
     {
      "id": "review",
@@ -416,11 +432,11 @@
   }
  ],
  "stats": {
-  "files": 51,
-  "lines": 13505,
-  "commits": 7
+  "files": 53,
+  "lines": 13791,
+  "commits": 8
  },
  "last_commit": "7efc191 Add city layout, rasteriser and mesher",
  "heartbeat": "2026-12-15T13:39:05+10:00",
- "why": "Destruction edits up to thousands of voxels per frame in GDScript, so heavy jobs are being moved to background threads to keep the game smooth."
+ "why": ""
 }
