@@ -3,8 +3,8 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-16T09:48:08+10:00",
- "current": "Writing the structural support system.",
+ "updated": "2026-12-16T10:18:35+10:00",
+ "current": "Fire that spreads through wood/trees/grass, scorch marks.",
  "log": [
   {
    "t": "2026-12-15T12:54:04+10:00",
@@ -88,6 +88,11 @@
    "t": "2026-12-16T09:48:08+10:00",
    "msg": "Update 2 started: buildings no longer play a collapse animation. Instead every block is checked for support, and anything left hanging breaks off and falls for real. Plus fire, 6 weapons, 3 powers and random city events.",
    "why": "Checking which blocks still touch the ground means searching through up to hundreds of thousands of blocks after every explosion, so it runs on a background thread in 1 m bricks to stay fast."
+  },
+  {
+   "t": "2026-12-16T10:18:35+10:00",
+   "msg": "Real structural physics is in. No more collapse animation: after every hole, a background search checks which blocks still connect to the ground. Anything hanging breaks off, falls, smashes through what it lands on and turns back into blocks. Cutting a 40 m tower's base drops all 42,000 blocks above it.",
+   "img": "img/2026-12-16T10-18-35.png"
   }
  ],
  "phases": [
@@ -459,10 +464,11 @@
      "id": "support",
      "title": "Real structural physics: unsupported blocks break off and fall (no collapse animation)",
      "weight": 5,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-16T09:48:08+10:00",
-     "started": "2026-12-16T09:48:08+10:00"
+     "updated": "2026-12-16T10:18:35+10:00",
+     "started": "2026-12-16T09:48:08+10:00",
+     "finished": "2026-12-16T10:18:35+10:00"
     },
     {
      "id": "fire",
@@ -508,11 +514,11 @@
   }
  ],
  "stats": {
-  "files": 53,
-  "lines": 14210,
-  "commits": 10
+  "files": 55,
+  "lines": 14612,
+  "commits": 11
  },
  "last_commit": "7efc191 Add city layout, rasteriser and mesher",
  "heartbeat": "2026-12-15T13:39:05+10:00",
- "why": "Checking which blocks still touch the ground means searching through up to hundreds of thousands of blocks after every explosion, so it runs on a background thread in 1 m bricks to stay fast."
+ "why": ""
 }
