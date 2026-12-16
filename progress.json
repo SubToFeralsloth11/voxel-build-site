@@ -3,7 +3,7 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-16T10:18:35+10:00",
+ "updated": "2026-12-16T10:18:57+10:00",
  "current": "Fire that spreads through wood/trees/grass, scorch marks.",
  "log": [
   {
@@ -93,6 +93,10 @@
    "t": "2026-12-16T10:18:35+10:00",
    "msg": "Real structural physics is in. No more collapse animation: after every hole, a background search checks which blocks still connect to the ground. Anything hanging breaks off, falls, smashes through what it lands on and turns back into blocks. Cutting a 40 m tower's base drops all 42,000 blocks above it.",
    "img": "img/2026-12-16T10-18-35.png"
+  },
+  {
+   "t": "2026-12-16T10:18:57+10:00",
+   "msg": "Starting fire + scorch marks"
   }
  ],
  "phases": [
@@ -474,9 +478,10 @@
      "id": "fire",
      "title": "Fire that spreads through wood, trees and grass; scorch marks on craters",
      "weight": 3,
-     "status": "pending",
+     "status": "active",
      "detail": "",
-     "updated": "2026-12-16T09:48:07+10:00"
+     "updated": "2026-12-16T10:18:57+10:00",
+     "started": "2026-12-16T10:18:57+10:00"
     },
     {
      "id": "weapons2",
