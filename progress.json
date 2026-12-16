@@ -3,7 +3,7 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-16T10:18:57+10:00",
+ "updated": "2026-12-16T10:33:13+10:00",
  "current": "Fire that spreads through wood/trees/grass, scorch marks.",
  "log": [
   {
@@ -97,6 +97,11 @@
   {
    "t": "2026-12-16T10:18:57+10:00",
    "msg": "Starting fire + scorch marks"
+  },
+  {
+   "t": "2026-12-16T10:33:13+10:00",
+   "msg": "Fire spreads through wood, trees and grass on its own; explosions leave blackened scorch marks. 6 new weapons: Mega Hammer, Flamethrower, Acid Launcher, Gravity Gun (grab and throw cars), Shockwave Gauntlet, Missile Swarm. 26 weapons now.",
+   "img": "img/2026-12-16T10-33-13.png"
   }
  ],
  "phases": [
@@ -478,18 +483,20 @@
      "id": "fire",
      "title": "Fire that spreads through wood, trees and grass; scorch marks on craters",
      "weight": 3,
-     "status": "active",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-16T10:18:57+10:00",
-     "started": "2026-12-16T10:18:57+10:00"
+     "updated": "2026-12-16T10:33:13+10:00",
+     "started": "2026-12-16T10:18:57+10:00",
+     "finished": "2026-12-16T10:33:13+10:00"
     },
     {
      "id": "weapons2",
      "title": "6 more weapons: flamethrower, gravity gun, acid, missile swarm, shockwave gauntlet, mega hammer",
      "weight": 4,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-16T09:48:07+10:00"
+     "updated": "2026-12-16T10:33:13+10:00",
+     "finished": "2026-12-16T10:33:13+10:00"
     },
     {
      "id": "powers2",
@@ -519,9 +526,9 @@
   }
  ],
  "stats": {
-  "files": 55,
-  "lines": 14612,
-  "commits": 11
+  "files": 57,
+  "lines": 15679,
+  "commits": 12
  },
  "last_commit": "7efc191 Add city layout, rasteriser and mesher",
  "heartbeat": "2026-12-15T13:39:05+10:00",
