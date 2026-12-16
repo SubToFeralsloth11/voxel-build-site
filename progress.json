@@ -3,8 +3,8 @@
  "subtitle": "A massive voxel city sandbox \u2014 live build tracker",
  "game_repo": "SubToFeralsloth11/create-and-destroy",
  "started": "2026-12-15T12:54:04+10:00",
- "updated": "2026-12-16T10:33:13+10:00",
- "current": "Fire that spreads through wood/trees/grass, scorch marks.",
+ "updated": "2026-12-16T10:33:56+10:00",
+ "current": "Update 2 done.",
  "log": [
   {
    "t": "2026-12-15T12:54:04+10:00",
@@ -102,6 +102,11 @@
    "t": "2026-12-16T10:33:13+10:00",
    "msg": "Fire spreads through wood, trees and grass on its own; explosions leave blackened scorch marks. 6 new weapons: Mega Hammer, Flamethrower, Acid Launcher, Gravity Gun (grab and throw cars), Shockwave Gauntlet, Missile Swarm. 26 weapons now.",
    "img": "img/2026-12-16T10-33-13.png"
+  },
+  {
+   "t": "2026-12-16T10:33:56+10:00",
+   "msg": "3 new powers (Wingsuit glide, Bullet Time, Laser Eyes) and random city events every 1-2 minutes: Chaos Frenzy, Golden Target building, Rampage, Supply Drop (free weapon trial), Blimp Hunt. Automated test checked all 24 new features: 24/24 pass.",
+   "img": "img/2026-12-16T10-33-56.png"
   }
  ],
  "phases": [
@@ -502,25 +507,28 @@
      "id": "powers2",
      "title": "3 more powers: bullet time, laser eyes, wingsuit glide",
      "weight": 3,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-16T09:48:07+10:00"
+     "updated": "2026-12-16T10:33:56+10:00",
+     "finished": "2026-12-16T10:33:56+10:00"
     },
     {
      "id": "events",
      "title": "Random city events: frenzy, golden building, rampage, supply drops, blimp hunt",
      "weight": 4,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-16T09:48:07+10:00"
+     "updated": "2026-12-16T10:33:56+10:00",
+     "finished": "2026-12-16T10:33:56+10:00"
     },
     {
      "id": "test2",
      "title": "Playtest + performance check of update 2",
      "weight": 2,
-     "status": "pending",
+     "status": "done",
      "detail": "",
-     "updated": "2026-12-16T09:48:07+10:00"
+     "updated": "2026-12-16T10:33:56+10:00",
+     "finished": "2026-12-16T10:33:56+10:00"
     }
    ]
   }
